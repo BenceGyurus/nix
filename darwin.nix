@@ -3,7 +3,7 @@
 {
 
   # System version
-  system.stateVersion = 5; # macOS Sequoia
+  system.stateVersion = 6; # macOS Sequoia
 
   # Nix settings
   nixpkgs.config.allowUnfree = true;
@@ -45,6 +45,9 @@
       #kszk levlista service
       "poetry"
 
+      #network tool
+      "iperf3"
+
     ];
 
     casks = [
@@ -56,11 +59,15 @@
       # Utilities
       "flux-app"
       "ghostty"
-      "hiddenbar"
+      "appcleaner"
 
       #IDEs
       "vscodium"
       "android-studio"
+
+
+      #vpn
+      "openvpn-connect"
 
       # Productivity
       "orbstack"
@@ -78,7 +85,6 @@
 
       #chat
       "mattermost"
-      "openvpn-connect"
       "signal"
 
       #devtools
@@ -88,8 +94,9 @@
       "mongodb-compass"
       "codex-app"
       "antigravity"
-      "opencode-desktop"
+      "antigravity-cli"
       "copilot-cli"
+      "google-gemini"
 
       #passwords
       "bitwarden"
@@ -101,6 +108,7 @@
        "Tailscale" = 1475387142;
        "Windows App" = 1295203466;
        "Microsoft Word" = 462054704;    #fúj
+       "XCode" = 497799835;
     };
   };
 
