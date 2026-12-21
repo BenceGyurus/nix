@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+        cleanrs = {
+      url = "github:bencetotht/cleanrs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     darwin = {
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,6 +39,7 @@
       flake = false;
     };
 
+
     homebrew-bundle = {
       url = "github:homebrew/homebrew-bundle";
       flake = false;
@@ -58,6 +64,7 @@
           home-manager.useUserPackages = true;
           home-manager.backupFileExtension = "backup";
           home-manager.users.bence = import ./home-darwin.nix;
+          home-manager.extraSpecialArgs = { inherit inputs; };
         }
 
         nix-homebrew.darwinModules.nix-homebrew {

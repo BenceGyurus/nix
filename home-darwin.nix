@@ -1,8 +1,9 @@
-{ config, lib, pkgs, programs, ... }:
+{ config, lib, pkgs, inputs, programs, ... }:
 
 let
-  jdk = pkgs.jdk25;
+  jdk = pkgs.jdk25;   #jdk21
   jdkHome = "${jdk}"; 
+  #jdk21 = pkgs.jdk21;
 in
 {
   home.username = "bence";
@@ -17,6 +18,8 @@ in
 
 
   home.packages = with pkgs; [
+    inputs.cleanrs.packages.${pkgs.stdenv.hostPlatform.system}.default
+
     # DevOps & Infrastructure
     terraform
     kubernetes-helm
@@ -38,7 +41,8 @@ in
     # Programming Languages & Runtimes
     nodejs
     pnpm
-    jdk25
+    #jdk25
+    jdk21
     python312
     go
     
@@ -52,11 +56,11 @@ in
   ];
 
   # Set Brave as default browser after Home Manager activation
-  home.activation.setDefaultBrowser = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    # Use duti to directly set the default browser using its bundle ID for http and https.
-    ${pkgs.duti}/bin/duti -s com.brave.Browser http || true
-    ${pkgs.duti}/bin/duti -s com.brave.Browser https || true
-  '';
+  #  home.activation.setDefaultBrowser = lib.hm.dag.entryAfter ["writeBoundary"] ''
+  #    # Use duti to directly set the default browser using its bundle ID for http and https.
+  #    ${pkgs.duti}/bin/duti -s Firefox http || true
+  #    ${pkgs.duti}/bin/duti -s Firefox https || true
+  #  '';
 
 
   programs.brave = {
@@ -70,7 +74,9 @@ in
 
   home.sessionVariables = {
     JAVA_HOME = jdkHome;
+    #JDK21 = jdk21;
   };
+
 
   home.file."Library/Application Support/VSCodium/User/settings.json".text =
     builtins.toJSON {

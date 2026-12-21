@@ -47,12 +47,16 @@
 
       #network tool
       "iperf3"
+      "net-snmp"
+
+      "sherlock"
 
     ];
 
     casks = [
       # Browsers
       "brave-browser"
+      "helium-browser"
       "firefox"
       "google-chrome"
 
@@ -61,10 +65,10 @@
       "ghostty"
       "appcleaner"
 
+      "android-platform-tools"
+
       #IDEs
       "vscodium"
-      "android-studio"
-
 
       #vpn
       "openvpn-connect"
@@ -77,6 +81,7 @@
 
       #remote desktop
       "rustdesk"
+      "royal-tsx"
 
       # Drive
       "seafile-client"
@@ -86,6 +91,7 @@
       #chat
       "mattermost"
       "signal"
+      "telegram-desktop"
 
       #devtools
       "postman"
@@ -97,9 +103,18 @@
       "antigravity-cli"
       "copilot-cli"
       "google-gemini"
-
+      "kiro"
+      "t3-code"
+    
+      
       #passwords
       "bitwarden"
+
+      "winbox"
+
+      #freeshow
+      "freeshow"
+      "obs"
     ];
 
 
@@ -109,6 +124,7 @@
        "Windows App" = 1295203466;
        "Microsoft Word" = 462054704;    #fúj
        "XCode" = 497799835;
+       "DaVinci Resolve" = 571213070;
     };
   };
 
@@ -127,7 +143,7 @@
       tilesize = 25;
       largesize = 40;
       persistent-apps = [
-          "/Applications/Brave Browser.app"
+          "/Applications/Firefox.app"
           "/Applications/Ghostty.app"
           "/Applications/VSCodium.app"
       ];
@@ -184,7 +200,7 @@
       SoftwareUpdate.AutomaticallyInstallMacOSUpdates = false;
 
       screencapture = {
-        target = "clipboard"; # preview
+        target = "preview"; # clipboard
       };
 
       WindowManager = {
